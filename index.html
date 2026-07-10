@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tina Pal — Data Science & ML Engineering</title>
+<meta name="description" content="Portfolio of Tina Pal — Data Scientist & ML Engineer. M.Tech CSE (Data Science), SVNIT Surat. RAG systems, LangGraph agents, ML pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #0A0A0A;
+    --paper-2: #151515;
+    --paper-3: #1E1E1E;
+    --ink: #FFFFFF;
+    --ink-dim: #D4D4D4;
+    --ink-faint: #8F8F8F;
+    --line: #333333;
+    --line-strong: #474747;
+    --accent: #FF8A3D;       
+    --accent-2: #2DD4BF;      
+    --status-shipped: #2DD4BF;
+    --status-progress: #FF8A3D;
+    --status-planned: #A0A0A0;
+    --display: 'Fraunces', serif;
+    --body: 'Source Serif 4', serif;
+    --maxw: 860px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.65;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,138,61,0.08), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 100% 15%, rgba(45,212,191,0.08), transparent 60%);
+  }
+
+  ::selection{ background: var(--accent-2); color: var(--paper-2); }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  small-caps, .sc{
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    padding: 96px 0 52px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family: var(--body);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .eyebrow::before{
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent-2);
+    border-radius: 50%;
+  }
+
+  h1{
+    font-family: var(--display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-size: clamp(40px, 6.4vw, 62px);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .role-line{
+    font-family: var(--body);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-dim);
+    margin-top: 16px;
+  }
+  .role-line b{ color: var(--ink); font-weight: 600; font-style: normal; }
+
+  .tagline{
+    max-width: 62ch;
+    margin-top: 22px;
+    font-size: 16.5px;
+    color: var(--ink-dim);
+  }
+
+  .contact-line{
+    margin-top: 26px;
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .contact-line span:not(:last-child)::after{
+    content: '·';
+    margin-left: 10px;
+    color: var(--line-strong);
+  }
+
+  .links-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .pill{
+    font-family: var(--body);
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--ink);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .pill:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(51,71,91,0.05);
+  }
+  .pill.primary{
+    background: var(--accent);
+    color: var(--paper-2);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .pill.primary:hover{
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: var(--paper-2);
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 60px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+  .section-head h2{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .section-head .count{
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- ledger (projects) ---------- */
+  .log-entry{
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper-2);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .15s ease;
+  }
+  .log-entry:hover{ border-color: var(--line-strong); }
+
+  .log-head{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .status-tag{
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-family: var(--body);
+  }
+  .status-shipped{ color: var(--status-shipped); background: rgba(75,115,85,0.1); border: 1px solid rgba(75,115,85,0.28); }
+  .status-progress{ color: var(--status-progress); background: rgba(166,117,44,0.1); border: 1px solid rgba(166,117,44,0.28); }
+  .status-planned{ color: var(--status-planned); background: rgba(139,131,120,0.12); border: 1px solid rgba(139,131,120,0.3); }
+
+  .log-title{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .log-meta{
+    margin-left: auto;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  .log-body{
+    padding: 20px 22px 22px;
+  }
+  .log-body ul{
+    list-style: none;
+    margin-bottom: 14px;
+  }
+  .log-body li{
+    color: var(--ink-dim);
+    font-size: 15px;
+    max-width: 68ch;
+    margin-bottom: 9px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .log-body li::before{
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--line-strong);
+  }
+  .log-body li b{ color: var(--ink); font-weight: 600; }
+
+  .stack-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .stack-tag{
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    background: var(--paper-3);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: var(--body);
+  }
+
+  .metric-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: var(--paper-3);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .metric .val{
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent-2);
+    display: block;
+  }
+  .metric .lbl{
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .log-links{ display: flex; gap: 16px; margin-top: 4px; }
+  .log-links a{
+    font-size: 13px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 1px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .log-links a:hover{ color: var(--accent-2); border-color: var(--accent-2); }
+
+  .placeholder-note{
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  /* ---------- skills ---------- */
+  .skill-groups{
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .skill-group{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .skill-group:first-of-type{ border-top: none; padding-top: 0; }
+  .skill-group h3{
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .skill-group .skill-desc{
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+  .skill-tags{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tags span{
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 6px 13px;
+    border-radius: 2px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .skill-tags span.lead{
+    background: var(--accent);
+    color: var(--paper-2);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .skill-tags span:hover{
+    border-color: var(--accent-2);
+    background: rgba(166,81,44,0.06);
+  }
+
+  @media (max-width: 620px){
+    .skill-group{ grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ---------- experience ---------- */
+  .exp-item{
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .exp-item:first-of-type{ border-top: none; padding-top: 0; }
+  .exp-date{
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+  .exp-role{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .exp-org{ color: var(--accent); font-size: 14px; margin-top: 2px; font-style: italic; }
+  .exp-desc{ color: var(--ink-dim); font-size: 15px; margin-top: 6px; max-width: 60ch; }
+  .exp-item ul{ margin-top: 12px; list-style: none; }
+  .exp-item li{
+    color: var(--ink-dim);
+    font-size: 15px;
+    max-width: 62ch;
+    margin-bottom: 8px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .exp-item li::before{
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--line-strong);
+  }
+
+  @media (max-width: 560px){
+    .exp-item{ grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* ---------- education ---------- */
+  .edu-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .edu-item:first-of-type{ border-top: none; padding-top: 0; }
+  .edu-main{ font-family: var(--display); font-weight: 600; font-size: 15.5px; color: var(--ink); }
+  .edu-sub{ font-size: 13.5px; color: var(--ink-dim); margin-top: 2px; }
+  .edu-meta{ font-size: 13px; color: var(--ink-faint); font-style: italic; white-space: nowrap; }
+
+  /* ---------- interests ---------- */
+  .interest-list{ list-style: none; }
+  .interest-list li{
+    color: var(--ink-dim);
+    font-size: 15px;
+    max-width: 68ch;
+    margin-bottom: 12px;
+    padding-left: 18px;
+    position: relative;
+  }
+  .interest-list li::before{
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--line-strong);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 60px 0 84px;
+    text-align: center;
+  }
+  footer .prompt{
+    font-family: var(--display);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-dim);
+  }
+  footer .prompt .accent{ color: var(--accent-2); font-style: normal; font-weight: 600; }
+  footer .contact-links{
+    margin-top: 22px;
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  footer .contact-links a{
+    font-size: 13.5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+  }
+  footer .contact-links a:hover{ color: var(--accent-2); border-color: var(--accent-2); }
+
+  @media (max-width: 600px){
+    header{ padding: 60px 0 40px; }
+    section{ padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">open to work</div>
+    <h1>Tina Pal</h1>
+    <div class="role-line">
+      <b>Data Scientist</b> &amp; ML Engineer · M.Tech CSE (Data Science), SVNIT Surat
+    </div>
+    <p class="tagline">
+      Aspiring data scientist building on 3+ years of enterprise software engineering
+      experience to bring production-grade rigor to AI/ML systems — hands-on with RAG
+      pipelines, multi-agent architectures, and prompt engineering for real-world use cases.
+    </p>
+    <div class="contact-line">
+      <span>Noida, UP</span>
+      <span>tinapal.s16@gmail.com</span>
+    </div>
+    <div class="links-row">
+      <a class="pill primary" href="mailto:tinapal.s16@gmail.com">Email me</a>
+      <a class="pill" href="https://github.com/tinapal1604" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="pill" href="https://www.linkedin.com/in/tinapal" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill" href="#projects">View projects ↓</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <span class="count">5 entries</span>
+    </div>
+
+    <!-- SHIPPED: RAG Q&A -->
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="status-tag status-shipped">Shipped</span>
+        <span class="log-title">Multi-PDF RAG Q&amp;A System</span>
+        <span class="log-meta">rag-document-qna</span>
+      </div>
+      <div class="log-body">
+        <ul>
+          <li>Built an end-to-end <b>Retrieval-Augmented Generation</b> pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) to answer natural language questions over multi-PDF corpora with page-level source citations.</li>
+          <li>Implemented semantic retrieval using <b>sentence-transformers</b> (all-MiniLM-L6-v2) for local vector embeddings and cosine similarity search.</li>
+          <li>Developed a <b>FastAPI</b> backend with an <code>/ask</code> endpoint supporting conversation memory and multi-document querying; containerized with Docker for reproducible deployment.</li>
+          <li>Built an interactive <b>Streamlit</b> chat interface and deployed on Streamlit Cloud, with complete source code published on GitHub.</li>
+        </ul>
+        <div class="stack-row">
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">ChromaDB</span>
+          <span class="stack-tag">Sentence-Transformers</span>
+          <span class="stack-tag">Llama 3.3 70B · Groq</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Streamlit</span>
+        </div>
+        <div class="metric-row">
+          <div class="metric"><span class="val">0.98</span><span class="lbl">Answer relevancy (RAGAS)</span></div>
+          <div class="metric"><span class="val">0.66</span><span class="lbl">Faithfulness (RAGAS)</span></div>
+        </div>
+        <div class="log-links">
+          <a href="https://github.com/tinapal1604/rag-document-qna" target="_blank" rel="noopener">Source →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPED: Prompt Engineering Framework -->
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="status-tag status-shipped">Shipped</span>
+        <span class="log-title">LLM Prompt Engineering &amp; Optimization Framework</span>
+        <span class="log-meta">repo link pending</span>
+      </div>
+      <div class="log-body">
+        <ul>
+          <li>Implemented <b>19+ advanced prompt engineering techniques</b> including Chain-of-Thought, Few-Shot Learning, Zero-Shot Prompting, Task Decomposition, Role-Based Prompting, and Prompt Chaining across diverse NLP use cases.</li>
+          <li>Built an <b>Automatic Prompt Optimization (APO)</b> framework with LLM-driven iterative refinement and quantitative scoring, enabling measurable improvements in prompt quality and response accuracy.</li>
+          <li>Deployed and fine-tuned <b>Llama 3.1-8B</b> via HuggingFaceEndpoint with ChatHuggingFace wrappers, conversation memory buffers, and multi-turn context management.</li>
+          <li>Engineered domain-specific prompts for logical reasoning and multi-step inference using LangChain ChatPromptTemplate with optimized formatting and constrained-guided generation.</li>
+        </ul>
+        <div class="stack-row">
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">Hugging Face</span>
+          <span class="stack-tag">Llama 3.1-8B</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Prompt Engineering</span>
+          <span class="stack-tag">APO</span>
+        </div>
+        <p class="placeholder-note">— add GitHub link here once pushed —</p>
+      </div>
+    </div>
+
+    <!-- SHIPPED: Pharma Regulatory Agent -->
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="status-tag status-shipped">Shipped</span>
+        <span class="log-title">Pharma Regulatory Compliance Agent</span>
+        <span class="log-meta">pharma-regulatory-agent</span>
+      </div>
+      <div class="log-body">
+        <ul>
+          <li>Built a five-stage <b>LangGraph</b> multi-agent pipeline — Retriever, Clause Extractor, Compliance Checker, Gap Detector, and Aggregator — for pharma regulatory document analysis.</li>
+          <li>Backed by a vector store for clause-level retrieval, served through a Streamlit interface.</li>
+        </ul>
+        <div class="stack-row">
+          <span class="stack-tag">LangGraph</span>
+          <span class="stack-tag">ChromaDB</span>
+          <span class="stack-tag">Gemini 2.0 Flash</span>
+          <span class="stack-tag">Llama 3.3 70B · Groq</span>
+          <span class="stack-tag">Streamlit</span>
+        </div>
+        <div class="log-links">
+          <a href="https://github.com/tinapal1604/pharma-regulatory-agent" target="_blank" rel="noopener">Source →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS: MCP Google Drive -->
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="status-tag status-progress">In progress</span>
+        <span class="log-title">MCP + Google Drive Integration</span>
+        <span class="log-meta">repo pending</span>
+      </div>
+      <div class="log-body">
+        <ul>
+          <li>Building an <b>MCP (Model Context Protocol)</b> server integration connecting an LLM agent to Google Drive for document retrieval and interaction.</li>
+        </ul>
+        <div class="stack-row">
+          <span class="stack-tag">MCP</span>
+          <span class="stack-tag">Google Drive API</span>
+          <span class="stack-tag">Python</span>
+        </div>
+        <p class="placeholder-note">— details &amp; repo link to be added on completion —</p>
+      </div>
+    </div>
+
+    <!-- PLANNED: College ML labs -->
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="status-tag status-planned">Planned</span>
+        <span class="log-title">M.Tech ML Lab Coursework</span>
+        <span class="log-meta">to be pushed</span>
+      </div>
+      <div class="log-body">
+        <ul>
+          <li>Applied ML lab projects from M.Tech coursework at SVNIT — being revisited, cleaned up, and pushed to GitHub with proper documentation.</li>
+        </ul>
+        <p class="placeholder-note">— entries will populate here as each lab is pushed —</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div>
+          <h3>ML &amp; LLM Systems</h3>
+          <div class="skill-desc">core focus</div>
+        </div>
+        <div class="skill-tags">
+          <span class="lead">Python</span><span class="lead">LangChain</span>
+          <span class="lead">LangGraph</span><span class="lead">RAG</span>
+          <span>Machine Learning</span><span>NLP</span><span>ChromaDB</span>
+          <span>Prompt Engineering</span><span>LLM Integration</span>
+          <span>Hugging Face</span><span>Gemini API</span><span>Groq API</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div>
+          <h3>Data &amp; Analysis</h3>
+          <div class="skill-desc">supporting</div>
+        </div>
+        <div class="skill-tags">
+          <span>SQL</span><span>NumPy</span><span>Pandas</span>
+          <span>Seaborn</span><span>Matplotlib</span><span>Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div>
+          <h3>Engineering &amp; Deployment</h3>
+          <div class="skill-desc">shipping</div>
+        </div>
+        <div class="skill-tags">
+          <span>FastAPI</span><span>Docker</span><span>Streamlit</span>
+          <span>Git / GitHub</span><span>REST APIs</span><span>JUnit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2024 — Jul 2025</div>
+      <div>
+        <div class="exp-role">Research Scholar</div>
+        <div class="exp-org">EQUATE Consultant and Trainers LLP, New Delhi</div>
+        <ul>
+          <li>Assisted in preparing NBA &amp; NAAC accreditation documents and detailed project reports.</li>
+          <li>Developed training content and coordinated quality improvement programs for institutions.</li>
+          <li>Organized and managed events, skill development programs, and other training initiatives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Oct 2021 — May 2024</div>
+      <div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-org">Genpact India Pvt Ltd, Noida, UP</div>
+        <ul>
+          <li>Built and deployed enterprise web services using Spring Boot, following Agile practices and clean MVC design principles.</li>
+          <li>Designed REST APIs with proper HTTP methods and status codes for consistent, reliable data exchange between systems.</li>
+          <li>Investigated and fixed bugs in the API layer by tracing issues through application logs and monitoring tools, reducing repeat production issues.</li>
+          <li>Led knowledge-sharing sessions with the team on new features and updates, helping members write more consistent, maintainable code.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <h2>Education</h2>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-main">M.Tech, CSE — Specialization in Data Science</div>
+        <div class="edu-sub">SVNIT, Surat</div>
+      </div>
+      <div class="edu-meta">2025 – 2027 (Pursuing)</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-main">B.Tech, Computer Science and Engineering</div>
+        <div class="edu-sub">AKTU · CGPA 7.8</div>
+      </div>
+      <div class="edu-meta">Completed</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-main">Higher Secondary (12th) — PCM</div>
+        <div class="edu-sub">CBSE</div>
+      </div>
+      <div class="edu-meta">85%</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-main">Senior Secondary (10th)</div>
+        <div class="edu-sub">CBSE</div>
+      </div>
+      <div class="edu-meta">95%</div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="section-head">
+      <h2>Interests</h2>
+    </div>
+    <ul class="interest-list">
+      <li>Volunteered with an NGO for 6+ years, supporting computer literacy workshops and training sessions for underserved communities.</li>
+      <li>Tutored school students in Math and Science at no cost, offering academic support and informal career guidance during board exam preparation.</li>
+      <li>Participated in awareness drives on social, environmental, and political issues — contributing to workshop organization and outreach activities.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="prompt">open to <span class="accent">Data Science</span> &amp; <span class="accent">ML Engineering</span> roles</div>
+    <div class="contact-links">
+      <a href="mailto:tinapal.s16@gmail.com">tinapal.s16@gmail.com</a>
+      <a href="https://github.com/tinapal1604" target="_blank" rel="noopener">github.com/tinapal1604</a>
+      <a href="https://www.linkedin.com/in/tinapal" target="_blank" rel="noopener">linkedin.com/in/tinapal</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
